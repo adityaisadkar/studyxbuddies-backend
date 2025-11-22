@@ -15,10 +15,15 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Configure CORS - allows frontend to access the API
+# Configure CORS - UPDATE THIS PART
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, replace with your frontend URL
+    allow_origins=[
+        "https://studyxbuddies-frontend.vercel.app",  # Your Vercel URL
+        "https://*.vercel.app",  # All Vercel preview deployments
+        "http://localhost:5173",  # Local development (Vite)
+        "http://localhost:3000"   # Local development (backup)
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
